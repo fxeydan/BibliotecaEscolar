@@ -1,0 +1,64 @@
+@* Generado con apoyo de IA (Claude, Anthropic). Revisado por el equipo. Modificaciones: [completar] *@
+@model IEnumerable<LibroViewModel>
+@{
+    ViewData["Title"] = "Libros";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Catálogo de libros</h2>
+    <a class="btn btn-primary" asp-action="Crear">Registrar libro</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="buscar" value="@ViewData["Buscar"]" class="form-control" placeholder="Buscar por título, autor o ISBN" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-striped table-bordered align-middle bg-white">
+    <thead class="table-light">
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Categoría</th>
+            <th class="text-center">Total</th>
+            <th class="text-center">Disponibles</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var libro in Model)
+        {
+            <tr>
+                <td>@libro.Titulo</td>
+                <td>@libro.Autor</td>
+                <td>@libro.Isbn</td>
+                <td>@libro.Categoria</td>
+                <td class="text-center">@libro.CantidadTotal</td>
+                <td class="text-center">
+                    @if (libro.CantidadDisponible > 0)
+                    {
+                        <span class="badge bg-success">@libro.CantidadDisponible</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Agotado</span>
+                    }
+                </td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@libro.Id">Editar</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Eliminar" asp-route-id="@libro.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" class="text-center text-muted">No se encontraron libros.</td></tr>
+        }
+    </tbody>
+</table>

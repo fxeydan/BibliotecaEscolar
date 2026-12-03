@@ -1,0 +1,22 @@
+@* Generado con apoyo de IA (Claude, Anthropic). Revisado por el equipo. Modificaciones: [completar] *@
+@model LibroViewModel
+@{
+    ViewData["Title"] = "Eliminar libro";
+}
+
+<h2>Eliminar libro</h2>
+<div class="alert alert-warning">¿Está seguro de que desea eliminar este libro? Esta acción no se puede deshacer.</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Título</dt><dd class="col-sm-9">@Model.Titulo</dd>
+    <dt class="col-sm-3">Autor</dt><dd class="col-sm-9">@Model.Autor</dd>
+    <dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">@Model.Isbn</dd>
+    <dt class="col-sm-3">Categoría</dt><dd class="col-sm-9">@Model.Categoria</dd>
+    <dt class="col-sm-3">Cantidad total</dt><dd class="col-sm-9">@Model.CantidadTotal</dd>
+</dl>
+
+<form asp-action="Eliminar" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+</form>

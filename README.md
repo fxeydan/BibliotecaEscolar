@@ -22,7 +22,7 @@ Proyecto Final de Programación 3 – UISIL.
 - Conexión a Internet (Bootstrap y jQuery se cargan desde CDN)
 
 ## Instalación y ejecución
-1. Clonar el repositorio: `git clone <URL-DEL-REPOSITORIO>`
+1. Clonar el repositorio: `git clone https://github.com/fxeydan/BibliotecaEscolar.git`
 2. Abrir `BibliotecaEscolar.csproj` (o la carpeta) con Visual Studio 2022.
 3. Si LocalDB tiene otro nombre, ajustar la cadena de conexión `BibliotecaDb` en `appsettings.json`.
 4. Presionar **F5**. En la primera ejecución el sistema **crea la base de datos `BibliotecaEscolarDB`** y carga datos de ejemplo (5 libros, 3 usuarios).

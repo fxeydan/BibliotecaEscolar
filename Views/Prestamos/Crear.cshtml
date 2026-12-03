@@ -1,0 +1,38 @@
+@* Generado con apoyo de IA (Claude, Anthropic). Revisado por el equipo. Modificaciones: [completar] *@
+@model PrestamoViewModel
+@{
+    ViewData["Title"] = "Registrar préstamo";
+}
+
+<h2>Registrar préstamo</h2>
+<form asp-action="Crear" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="UsuarioId" class="form-label"></label>
+            <select asp-for="UsuarioId" asp-items="Model.Usuarios" class="form-select">
+                <option value="0">-- Seleccione un usuario --</option>
+            </select>
+            <span asp-validation-for="UsuarioId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="LibroId" class="form-label"></label>
+            <select asp-for="LibroId" asp-items="Model.Libros" class="form-select">
+                <option value="0">-- Seleccione un libro --</option>
+            </select>
+            <span asp-validation-for="LibroId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="FechaDevolucionEsperada" class="form-label"></label>
+            <input asp-for="FechaDevolucionEsperada" type="date" class="form-control" value="@Model.FechaDevolucionEsperada.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="FechaDevolucionEsperada" class="text-danger"></span>
+        </div>
+    </div>
+    <p class="text-muted small">Solo aparecen los libros que tienen ejemplares disponibles. El préstamo puede durar hasta 30 días.</p>
+    <button type="submit" class="btn btn-primary">Registrar préstamo</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

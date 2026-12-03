@@ -1,0 +1,45 @@
+@* Generado con apoyo de IA (Claude, Anthropic). Revisado por el equipo. Modificaciones: [completar] *@
+@model IEnumerable<UsuarioViewModel>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuarios</h2>
+    <a class="btn btn-primary" asp-action="Crear">Registrar usuario</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="buscar" value="@ViewData["Buscar"]" class="form-control" placeholder="Buscar por nombre, cédula o correo" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-striped table-bordered align-middle bg-white">
+    <thead class="table-light">
+        <tr><th>Nombre</th><th>Cédula</th><th>Correo</th><th>Tipo</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.Nombre</td>
+                <td>@usuario.Cedula</td>
+                <td>@usuario.Correo</td>
+                <td>@usuario.Tipo</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@usuario.Id">Editar</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Eliminar" asp-route-id="@usuario.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="5" class="text-center text-muted">No se encontraron usuarios.</td></tr>
+        }
+    </tbody>
+</table>

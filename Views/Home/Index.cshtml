@@ -1,0 +1,57 @@
+@* Generado con apoyo de IA (Claude, Anthropic). Revisado por el equipo. Modificaciones: [completar] *@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1 class="mb-4">Bienvenido, @User.Identity.Name</h1>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <a class="text-decoration-none" asp-controller="Libros" asp-action="Index">
+            <div class="card card-modulo h-100"><div class="card-body">
+                <h5 class="card-title">Libros</h5>
+                <p class="card-text text-muted">Registrar, consultar, editar y eliminar libros del catálogo.</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="text-decoration-none" asp-controller="Usuarios" asp-action="Index">
+            <div class="card card-modulo h-100"><div class="card-body">
+                <h5 class="card-title">Usuarios</h5>
+                <p class="card-text text-muted">Estudiantes y profesores que pueden pedir libros prestados.</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="text-decoration-none" asp-controller="Prestamos" asp-action="Index">
+            <div class="card card-modulo h-100"><div class="card-body">
+                <h5 class="card-title">Préstamos y devoluciones</h5>
+                <p class="card-text text-muted">Registrar préstamos y marcar libros como devueltos.</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="text-decoration-none" asp-controller="Reportes" asp-action="Disponibles">
+            <div class="card card-modulo h-100"><div class="card-body">
+                <h5 class="card-title">Libros disponibles</h5>
+                <p class="card-text text-muted">Libros con ejemplares listos para prestar.</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="text-decoration-none" asp-controller="Reportes" asp-action="Historial">
+            <div class="card card-modulo h-100"><div class="card-body">
+                <h5 class="card-title">Historial por usuario</h5>
+                <p class="card-text text-muted">Todos los préstamos de una persona.</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="text-decoration-none" asp-controller="Reportes" asp-action="MasPrestados">
+            <div class="card card-modulo h-100"><div class="card-body">
+                <h5 class="card-title">Libros más prestados</h5>
+                <p class="card-text text-muted">Ranking de los libros con más préstamos.</p>
+            </div></div>
+        </a>
+    </div>
+</div>

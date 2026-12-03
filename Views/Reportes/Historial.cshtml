@@ -1,0 +1,44 @@
+@* Generado con apoyo de IA (Claude, Anthropic). Revisado por el equipo. Modificaciones: [completar] *@
+@model HistorialViewModel
+@{
+    ViewData["Title"] = "Historial de préstamos";
+}
+
+<h2 class="mb-3">Historial de préstamos por usuario</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <select name="usuarioId" asp-items="Model.Usuarios" class="form-select">
+            <option value="0">-- Seleccione un usuario --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Consultar</button>
+    </div>
+</form>
+
+@if (Model.UsuarioId > 0)
+{
+    <h5>Préstamos de @Model.NombreUsuario</h5>
+    <table class="table table-striped table-bordered bg-white">
+        <thead class="table-light">
+            <tr><th>Libro</th><th>Fecha de préstamo</th><th>Devolución esperada</th><th>Devuelto el</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Prestamos)
+            {
+                <tr>
+                    <td>@p.Libro</td>
+                    <td>@p.FechaPrestamo.ToString("dd/MM/yyyy")</td>
+                    <td>@p.FechaDevolucionEsperada.ToString("dd/MM/yyyy")</td>
+                    <td>@(p.FechaDevolucionReal.HasValue ? p.FechaDevolucionReal.Value.ToString("dd/MM/yyyy") : "-")</td>
+                    <td>@p.Estado</td>
+                </tr>
+            }
+            @if (!Model.Prestamos.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted">Este usuario no tiene préstamos registrados.</td></tr>
+            }
+        </tbody>
+    </table>
+}
